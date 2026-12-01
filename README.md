@@ -14,6 +14,7 @@ Each folder is one deep dive: the code that generates the visuals, plus the rend
 |---|---|---|
 | [Integrals and u-substitution](integrals/) | Manim | Integrals as accumulated area, the Fundamental Theorem of Calculus, why antiderivatives carry a $+C$, and u-substitution as a change of variable. Ends with circuit applications. |
 | [Triffin's dilemma](tariffs/) | Manim | Why being the world's reserve currency was a trap under the gold standard: U.S. gold drains while dollars pile up abroad, until the gold window closes in 1971. Also a companion to the tariffs article. |
+| [Why storms knock out the power](energy/) | Manim | A companion to my [energy deep dive](https://gubbgub.github.io/plugged-in.html): a toy grid that survives one failure (N-1), then a hurricane that breaks many lines at once, then how burying lines and adding second paths shrink the damage. Ends on real Florida outage numbers from EIA. |
 | [Who pays a tariff?](tariffs/) | Manim | A 45-second companion to my [tariffs deep dive](https://gubbgub.github.io/tariffs.html): who actually bears a 25% tariff, animated from the same math, with the 2025 estimates from the New York Fed, Kiel Institute and Caroline Freund. |
 | [Collatz coral](collatz-coral/) | Blender, LaTeX | A visualization of the $3n+1$ problem: every starting number traced back to 1 as a branching 3D structure. |
 | [Sketches](sketches/) | Blender | Smaller experiments. |
