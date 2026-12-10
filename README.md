@@ -85,7 +85,7 @@ Rendered video: [`triffin.mp4`](tariffs/renders/triffin.mp4)
 
 ![An inline-4 just after cylinder 1 fires](engines/renders/firing_order_still.png)
 
-This opens [Same Gas, Different Speed](https://gubbgub.github.io/engines.html), my deep dive into how engines make cars fast.
+This opens [Speed Is a Budget](https://gubbgub.github.io/engines.html), my deep dive into how engines make cars fast.
 
 Four cylinders, each on its own crank throw, colored by stroke: intake, compression, **power** (orange) and exhaust. Nothing is keyframed. Each frame takes a single crank angle $\theta$ (a `ValueTracker`) and works out every piston from the slider-crank formula
 
