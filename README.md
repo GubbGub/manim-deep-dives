@@ -16,6 +16,7 @@ Each folder is one deep dive: the code that generates the visuals, plus the rend
 | [Triffin's dilemma](tariffs/) | Manim | Why being the world's reserve currency was a trap under the gold standard: U.S. gold drains while dollars pile up abroad, until the gold window closes in 1971. Also a companion to the tariffs article. |
 | [Why storms knock out the power](energy/) | Manim | A companion to my [energy deep dive](https://gubbgub.github.io/plugged-in.html): a toy grid that survives one failure (N-1), then a hurricane that breaks many lines at once, then how burying lines and adding second paths shrink the damage. Ends on real Florida outage numbers from EIA. |
 | [Who pays a tariff?](tariffs/) | Manim | A 45-second companion to my [tariffs deep dive](https://gubbgub.github.io/tariffs.html): who actually bears a 25% tariff, animated from the same math, with the 2025 estimates from the New York Fed, Kiel Institute and Caroline Freund. |
+| [Why 1-3-4-2?](engines/) | Manim | The opening video of my [engines deep dive](https://gubbgub.github.io/engines.html): an inline-4 running through its four-stroke cycle, showing why it fires 1-3-4-2 instead of 1-2-3-4. Every frame comes from one crank angle and the slider-crank formula. |
 | [Collatz coral](collatz-coral/) | Blender, LaTeX | A visualization of the $3n+1$ problem: every starting number traced back to 1 as a branching 3D structure. |
 | [Sketches](sketches/) | Blender | Smaller experiments. |
 
@@ -80,6 +81,20 @@ Each gold brick is $1 billion. The gold figures are real Federal Reserve numbers
 
 Rendered video: [`triffin.mp4`](tariffs/renders/triffin.mp4)
 
+## Why 1-3-4-2?
+
+![An inline-4 just after cylinder 1 fires](engines/renders/firing_order_still.png)
+
+This opens [Same Gas, Different Speed](https://gubbgub.github.io/engines.html), my deep dive into how engines make cars fast.
+
+Four cylinders, each on its own crank throw, colored by stroke: intake, compression, **power** (orange) and exhaust. Nothing is keyframed. Each frame takes a single crank angle $\theta$ (a `ValueTracker`) and works out every piston from the slider-crank formula
+
+$$x(\alpha) = R\cos\alpha + \sqrt{L^2 - R^2\sin^2\alpha}$$
+
+where cylinder $i$ sits at $\alpha = (\theta - \text{offset}_i) \bmod 360°$. The offsets are the firing order itself: `{1: 0, 3: 180, 4: 360, 2: 540}`. Change them to `1-2-3-4` and the pistons stop agreeing with the crankshaft, which is the point of the video: the crank's shape locks pistons 1 & 4 together and 2 & 3 together, so after 1 fires, only 2 or 3 can be next.
+
+Rendered video: [`firing_order.mp4`](engines/renders/firing_order.mp4)
+
 ## Collatz coral
 
 ![Collatz coral](collatz-coral/renders/collatz_wallpaper_clean.png)
@@ -128,6 +143,7 @@ pdflatex wallpaper.tex && pdftoppm -r 240 -png -singlefile wallpaper.pdf wallpap
 ```
 integrals/        Manim source + renders
 tariffs/          Manim companions to the tariffs article + renders
+engines/          Manim companion to the engines article + renders
 collatz-coral/    Blender scripts, LaTeX wallpaper, renders
 sketches/         smaller Blender experiments
 ```
